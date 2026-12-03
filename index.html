@@ -1,0 +1,576 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Haliza Social Media Services</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap">
+<style>
+/* Layout: a clean one-page service offer. White and soft-rose bands, one dark plum band for the call to action.
+   Order follows a client's questions: what you offer → proof → what's in the package → how it works → why you → contact */
+:root{
+  --bg:#ffffff;
+  --tint:#fbf5f7;
+  --ink:#271a22;
+  --muted:#6d5b65;
+  --line:#eddfe5;
+  --accent:#b23a60;
+  --accent-soft:#f8e3ea;
+  --deep:#2d1a26;
+  --on-deep:#fbeef3;
+  --on-deep-muted:#d8bfcb;
+  --shadow:rgba(60,25,45,.14);
+  --font:"Poppins",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+body{background:var(--bg); color:var(--ink); font-family:var(--font); font-size:1rem; line-height:1.7}
+h1,h2,h3,h4{margin:0; line-height:1.2; text-wrap:balance; font-family:var(--font)}
+p{margin:0}
+a{color:inherit}
+
+.band{width:100%}
+.band.tint{background:var(--tint)}
+.band.deep{background:var(--deep); color:var(--on-deep)}
+.wrap{
+  max-width:1120px; margin:0 auto;
+  padding-left:max(16px, env(safe-area-inset-left, 0px));
+  padding-right:max(16px, env(safe-area-inset-right, 0px));
+  padding-block:5rem;
+}
+.sec-head{display:flex; flex-direction:column; gap:.6rem; max-width:640px; margin-bottom:2.6rem}
+.eyebrow{font-size:.75rem; font-weight:600; letter-spacing:.14em; text-transform:uppercase; color:var(--accent)}
+.sec-head h2{font-size:clamp(1.7rem, 3.6vw, 2.4rem); font-weight:600; letter-spacing:-.02em}
+.sec-head p{color:var(--muted)}
+
+.btn{
+  display:inline-flex; align-items:center; gap:.5rem; font:inherit; font-weight:600; font-size:.92rem;
+  padding:.8rem 1.4rem; border-radius:999px; text-decoration:none; border:1.5px solid transparent; cursor:pointer;
+}
+.btn.primary{background:var(--accent); color:#fff}
+.btn.primary:hover{background:var(--ink)}
+.btn.ghost{border-color:var(--line); background:var(--bg); color:var(--ink)}
+.btn.ghost:hover{border-color:var(--ink)}
+.btn:focus-visible,button:focus-visible{outline:3px solid var(--accent); outline-offset:3px}
+
+/* ---------- NAV ---------- */
+.nav .wrap{padding-block:1.2rem; display:flex; align-items:center; justify-content:space-between; gap:1rem; flex-wrap:wrap}
+.brand{display:flex; flex-direction:column; line-height:1.2}
+.brand b{font-weight:700; font-size:1.1rem; letter-spacing:-.01em}
+.brand span{font-size:.72rem; color:var(--muted); letter-spacing:.08em; text-transform:uppercase}
+.nav-links{display:flex; gap:1.6rem; align-items:center; font-size:.88rem; font-weight:500}
+.nav-links a{text-decoration:none; color:var(--muted)}
+.nav-links a:hover{color:var(--ink)}
+.nav-links .btn{color:#fff; padding:.55rem 1.1rem}
+
+/* ---------- HERO ---------- */
+.hero .wrap{padding-block:3rem 5rem; display:grid; grid-template-columns:1.25fr 1fr; gap:3.5rem; align-items:center}
+.hero-text{display:flex; flex-direction:column; gap:1.3rem; min-width:0}
+.platforms{display:flex; gap:.5rem; flex-wrap:wrap}
+.platforms span{font-size:.75rem; font-weight:600; padding:.3rem .75rem; border-radius:999px; background:var(--accent-soft); color:var(--accent)}
+.hero h1{font-size:clamp(2.2rem, 5.2vw, 3.6rem); font-weight:700; letter-spacing:-.03em; line-height:1.08}
+.hero h1 em{font-style:normal; color:var(--accent)}
+.hero .lede{font-size:1.08rem; color:var(--muted); max-width:50ch}
+.cta-row{display:flex; gap:.8rem; flex-wrap:wrap}
+.hero-visual{position:relative; justify-self:center; width:100%; max-width:300px}
+.hero-visual .shot{aspect-ratio:589/1280; max-width:100%; border-radius:20px; overflow:hidden; box-shadow:0 30px 60px -24px var(--shadow), 0 2px 6px var(--shadow)}
+.hero-visual .shot img{width:100%; height:100%; object-fit:cover; display:block}
+.float{
+  position:absolute; background:var(--bg); border-radius:14px; padding:.7rem 1rem; line-height:1.25;
+  box-shadow:0 14px 30px -10px var(--shadow), 0 0 0 1px var(--line);
+}
+.float b{display:block; font-size:1.3rem; font-weight:700; font-variant-numeric:tabular-nums}
+.float span{font-size:.72rem; color:var(--muted)}
+.float.f1{left:-56px; top:18%}
+.float.f2{right:-48px; bottom:16%}
+.float.f2 b{color:var(--accent)}
+
+/* ---------- PROOF STRIP ---------- */
+.proof .wrap{padding-block:2.4rem}
+.proof-grid{display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); gap:1.5rem}
+.proof-item{display:flex; flex-direction:column; gap:.15rem; padding-left:1rem; border-left:2px solid var(--line)}
+.proof-item b{font-size:1.7rem; font-weight:700; letter-spacing:-.02em; font-variant-numeric:tabular-nums}
+.proof-item span{font-size:.82rem; color:var(--muted); line-height:1.4}
+
+/* ---------- SERVICES ---------- */
+.services{display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:1.4rem}
+.service{background:var(--bg); border:1px solid var(--line); border-radius:18px; padding:1.8rem; display:flex; flex-direction:column; gap:.8rem; min-width:0}
+.service .ico{width:46px; height:46px; border-radius:12px; background:var(--accent-soft); color:var(--accent); display:grid; place-items:center}
+.service .ico svg{width:24px; height:24px}
+.service h3{font-size:1.15rem; font-weight:600}
+.service p{color:var(--muted); font-size:.93rem}
+.tags{display:flex; flex-wrap:wrap; gap:.4rem; margin-top:.2rem}
+.tags span{font-size:.74rem; font-weight:500; padding:.2rem .65rem; border-radius:999px; border:1px solid var(--line); color:var(--muted)}
+
+/* ---------- PACKAGE ---------- */
+.launch{display:flex; align-items:center; gap:.7rem; flex-wrap:wrap; background:var(--deep); color:var(--on-deep); border-radius:14px; padding:.8rem 1.2rem; margin-bottom:1.6rem; font-size:.9rem}
+.launch b{font-weight:600}
+.launch .pill{background:var(--accent); color:#fff}
+.package{display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:1.6rem; align-items:stretch}
+.pkg-card{position:relative; background:var(--bg); border:1.5px solid var(--line); border-radius:22px; padding:2.2rem; display:flex; flex-direction:column; gap:1.4rem; min-width:0}
+.pkg-card.featured{border:2px solid var(--accent); box-shadow:0 24px 50px -30px var(--shadow)}
+.popular{position:absolute; top:-13px; left:2.2rem; font-size:.7rem; font-weight:600; letter-spacing:.08em; text-transform:uppercase; background:var(--accent); color:#fff; padding:.3rem .8rem; border-radius:999px}
+.price{display:flex; flex-direction:column; gap:.3rem}
+.price-row{display:flex; align-items:baseline; gap:.7rem; flex-wrap:wrap}
+.price-row b{font-size:2.6rem; font-weight:700; letter-spacing:-.03em; line-height:1.1; font-variant-numeric:tabular-nums}
+.price-row b small{font-size:.9rem; font-weight:500; color:var(--muted); letter-spacing:0}
+.price-row s{font-size:1.05rem; color:var(--muted); font-variant-numeric:tabular-nums}
+.save{align-self:flex-start; font-size:.78rem; font-weight:600; color:var(--accent); background:var(--accent-soft); padding:.25rem .7rem; border-radius:999px}
+.price-note{font-size:.78rem; color:var(--muted)}
+.mix{display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:.6rem; padding-block:1rem; border-block:1px solid var(--line)}
+.mix div{display:flex; flex-direction:column; line-height:1.3}
+.mix b{font-size:1.6rem; font-weight:700; letter-spacing:-.02em; color:var(--accent); font-variant-numeric:tabular-nums}
+.mix span{font-size:.8rem; color:var(--muted)}
+.compare{font-size:.82rem; color:var(--muted); background:var(--tint); border-radius:10px; padding:.7rem .9rem}
+.compare b{color:var(--ink); font-weight:600}
+.pkg-card .btn{margin-top:auto}
+.pkg-card .btn.ghost{border-color:var(--ink)}
+.pkg-top{display:flex; justify-content:space-between; gap:1rem; flex-wrap:wrap; align-items:flex-start}
+.pkg-top h3{font-size:1.35rem; font-weight:600}
+.pkg-top p{color:var(--muted); font-size:.9rem; margin-top:.2rem}
+.pill{font-size:.72rem; font-weight:600; letter-spacing:.06em; text-transform:uppercase; padding:.35rem .8rem; border-radius:999px; background:var(--accent-soft); color:var(--accent); white-space:nowrap}
+.big-number{display:flex; align-items:baseline; gap:.6rem; padding-block:.4rem; border-block:1px solid var(--line)}
+.big-number b{font-size:3.2rem; font-weight:700; letter-spacing:-.04em; line-height:1.1; color:var(--accent)}
+.big-number span{font-size:.92rem; color:var(--muted); line-height:1.4}
+.checks{list-style:none; margin:0; padding:0; display:grid; gap:.7rem}
+.checks li{display:grid; grid-template-columns:22px minmax(0,1fr); gap:.7rem; font-size:.94rem}
+.checks svg{width:20px; height:20px; margin-top:.2rem; color:var(--accent)}
+.checks small{display:block; color:var(--muted); font-size:.82rem}
+.pkg-card .btn{align-self:flex-start}
+
+.terms{background:var(--bg); border:1px solid var(--line); border-radius:22px; padding:2rem 2.2rem; display:flex; flex-direction:column; gap:1.2rem; min-width:0; margin-top:1.6rem}
+.terms h3{font-size:1.1rem; font-weight:600}
+.terms-grid{display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); gap:1.4rem}
+.term{display:flex; flex-direction:column; gap:.2rem; min-width:0; padding-left:.9rem; border-left:2px solid var(--accent-soft)}
+@media (max-width:980px){ .terms-grid{grid-template-columns:repeat(2, minmax(0,1fr))} }
+@media (max-width:600px){ .terms-grid{grid-template-columns:1fr} }
+.term b{font-weight:600; font-size:.92rem}
+.term span{font-size:.86rem; color:var(--muted)}
+
+/* ---------- PROCESS ---------- */
+.steps{list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(5, minmax(0,1fr)); gap:1rem; counter-reset:step}
+.step{counter-increment:step; display:flex; flex-direction:column; gap:.5rem; padding-top:1.1rem; border-top:2px solid var(--line); min-width:0}
+.step::before{content:counter(step, decimal-leading-zero); font-size:.8rem; font-weight:600; color:var(--accent); letter-spacing:.06em}
+.step h4{font-size:1rem; font-weight:600}
+.step p{font-size:.86rem; color:var(--muted)}
+
+/* ---------- AI TOOLS ---------- */
+.planner{display:grid; grid-template-columns:minmax(0,1.45fr) minmax(0,1fr); gap:3rem; align-items:center}
+.planner-visual{position:relative; padding-bottom:2.5rem; padding-right:1.5rem; min-width:0}
+.browser{background:var(--bg); border-radius:14px; overflow:hidden; box-shadow:0 30px 60px -28px var(--shadow), 0 0 0 1px var(--line)}
+.browser-bar{display:flex; align-items:center; gap:6px; padding:.55rem .8rem; background:var(--bg); border-bottom:1px solid var(--line)}
+.browser-bar i{width:9px; height:9px; border-radius:50%; background:var(--line); display:block}
+.browser-bar span{margin-left:.6rem; font-size:.68rem; color:var(--muted); background:var(--tint); border-radius:999px; padding:.1rem .8rem}
+.browser .screen{aspect-ratio:1912/1010; max-width:100%}
+.browser .screen img{width:100%; height:100%; object-fit:cover; object-position:top left; display:block}
+.phone-shot{position:absolute; right:0; bottom:0; width:25%; aspect-ratio:589/1280; border-radius:12px; overflow:hidden; box-shadow:0 20px 40px -14px var(--shadow), 0 0 0 1px var(--line)}
+.phone-shot img{width:100%; height:100%; object-fit:cover; object-position:top; display:block}
+.planner-text{display:flex; flex-direction:column; gap:1.1rem; min-width:0}
+.planner-text h3{font-size:1.4rem; font-weight:600}
+.planner-text .sub{font-size:.8rem; color:var(--accent); font-weight:600; letter-spacing:.04em}
+.planner-text > p{color:var(--muted); font-size:.95rem}
+.access{background:var(--bg); border:1.5px solid var(--accent); border-radius:16px; padding:1.1rem 1.2rem; display:grid; grid-template-columns:40px minmax(0,1fr); gap:.9rem; align-items:start}
+.access .ico{width:40px; height:40px; border-radius:10px; background:var(--accent-soft); color:var(--accent); display:grid; place-items:center}
+.access .ico svg{width:22px; height:22px}
+.access b{display:block; font-weight:600; font-size:.95rem}
+.access p{font-size:.86rem; color:var(--muted); margin-top:.15rem}
+.planner-text .checks li{font-size:.9rem}
+@media (max-width:900px){ .planner{grid-template-columns:1fr; gap:2.4rem} }
+
+/* ---------- RESULTS ---------- */
+.results{display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:1.6rem}
+.result{background:var(--bg); border:1px solid var(--line); border-radius:20px; padding:1.4rem; display:flex; flex-direction:column; gap:1rem; min-width:0}
+.seg{display:inline-flex; align-self:center; padding:4px; gap:4px; border-radius:999px; background:var(--tint)}
+.seg button{font:inherit; font-size:.8rem; font-weight:600; border:0; border-radius:999px; padding:.35rem 1rem; background:transparent; color:var(--muted); cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--bg); color:var(--ink); box-shadow:0 2px 6px var(--shadow)}
+.result .shot{aspect-ratio:589/1280; max-width:240px; width:100%; align-self:center; border-radius:14px; overflow:hidden; box-shadow:0 18px 34px -18px var(--shadow), 0 0 0 1px var(--line)}
+.result .shot img{width:100%; height:100%; object-fit:cover; display:block}
+.result h3{font-size:1rem; font-weight:600}
+.result .meta{font-size:.78rem; color:var(--muted)}
+.stats{display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:.4rem; margin-top:auto}
+.stat{background:var(--tint); border-radius:10px; padding:.5rem .4rem; text-align:center; line-height:1.25}
+.stat b{display:block; font-size:.98rem; font-weight:700; font-variant-numeric:tabular-nums}
+.stat span{font-size:.68rem; color:var(--muted)}
+.note{font-size:.8rem; color:var(--muted); margin-top:1.6rem; font-style:italic}
+
+/* ---------- WHY ME ---------- */
+.why{display:grid; grid-template-columns:1fr 1.4fr; gap:3rem; align-items:start}
+.bio{display:flex; flex-direction:column; gap:1rem; min-width:0}
+.bio h2{font-size:clamp(1.7rem, 3.6vw, 2.4rem); font-weight:600; letter-spacing:-.02em}
+.bio p{color:var(--muted)}
+.creds{display:flex; flex-direction:column; gap:.3rem; font-size:.86rem}
+.creds div{display:flex; gap:.5rem}
+.creds b{font-weight:600; min-width:7.5rem}
+.reasons{display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:1.6rem 2rem}
+.reason{display:flex; flex-direction:column; gap:.35rem; min-width:0}
+.reason h4{font-size:1rem; font-weight:600}
+.reason p{font-size:.9rem; color:var(--muted)}
+
+/* ---------- CONTACT ---------- */
+.contact .wrap{display:grid; grid-template-columns:1.2fr 1fr; gap:3rem; align-items:center}
+.contact h2{font-size:clamp(1.8rem, 4vw, 2.6rem); font-weight:600; letter-spacing:-.02em}
+.contact p{color:var(--on-deep-muted); margin-top:.8rem; max-width:46ch}
+.contact-card{background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.14); border-radius:18px; padding:1.6rem; display:flex; flex-direction:column; gap:1rem}
+.contact-row{display:flex; flex-direction:column; gap:.1rem}
+.contact-row span{font-size:.72rem; letter-spacing:.1em; text-transform:uppercase; color:var(--on-deep-muted)}
+.contact-row b{font-weight:500; font-size:1.1rem; user-select:all; word-break:break-word}
+.contact-card .btn{align-self:flex-start; margin-top:.3rem}
+.contact-card .btn:hover{background:var(--on-deep); color:var(--deep)}
+.foot .wrap{padding-block:1.6rem; display:flex; justify-content:space-between; gap:1rem; flex-wrap:wrap; font-size:.8rem; color:var(--muted)}
+
+/* ---------- RESPONSIVE ---------- */
+@media (max-width:980px){
+  .steps{grid-template-columns:repeat(2, minmax(0,1fr)); row-gap:1.8rem}
+  .results{grid-template-columns:repeat(2, minmax(0,1fr))}
+  .why{grid-template-columns:1fr}
+}
+@media (max-width:820px){
+  .hero .wrap{grid-template-columns:1fr; gap:3rem}
+  .hero-visual{max-width:250px}
+  .float.f1{left:-40px} .float.f2{right:-40px}
+  .proof-grid{grid-template-columns:repeat(2, minmax(0,1fr))}
+  .services,.package{grid-template-columns:1fr}
+  .contact .wrap{grid-template-columns:1fr}
+  .nav-links a:not(.btn){display:none}
+}
+@media (max-width:600px){
+  .wrap{padding-block:3.6rem}
+  .results,.reasons,.steps{grid-template-columns:1fr}
+  .float{padding:.5rem .75rem} .float b{font-size:1.05rem}
+  .float.f1{left:-24px} .float.f2{right:-24px}
+  .pkg-card,.terms{padding:1.6rem}
+}
+</style>
+<style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}html{scroll-behavior:smooth}</style>
+</head>
+<body>
+
+<!-- NAV -->
+<div class="band nav">
+  <div class="wrap">
+    <div class="brand"><b>Haliza</b><span>Social Media Management</span></div>
+    <nav class="nav-links" aria-label="Page sections">
+      <a href="#services">Services</a>
+      <a href="#results">Results</a>
+      <a href="#tools">AI tool</a>
+      <a href="#package">Packages</a>
+      <a class="btn primary" href="#contact">Get a quote</a>
+    </nav>
+  </div>
+</div>
+
+<!-- HERO -->
+<header class="band hero">
+  <div class="wrap">
+    <div class="hero-text">
+      <div class="platforms"><span>TikTok</span><span>Instagram</span><span>Facebook</span></div>
+      <h1>Social media that <em>grows your brand</em>, handled for you.</h1>
+      <p class="lede">I plan, create, edit and post your content every month, so you can focus on running your business. 15 pieces of content a month, built around ideas that people actually stop and watch.</p>
+      <div class="cta-row">
+        <a class="btn primary" href="#contact">Get a quote</a>
+        <a class="btn ghost" href="#results">See my results</a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="shot"><img src="img/tt-prank-video.webp" alt="A TikTok video I planned, with 4.5 million views"></div>
+      <div class="float f1"><b>4.5M</b><span>views on one video</span></div>
+      <div class="float f2"><b>+2.5K</b><span>followers from one post</span></div>
+    </div>
+  </div>
+</header>
+
+<!-- PROOF -->
+<section class="band tint proof" aria-label="Highlights">
+  <div class="wrap">
+    <div class="proof-grid">
+      <div class="proof-item"><b>4.5M</b><span>views on a single TikTok I planned</span></div>
+      <div class="proof-item"><b>335K</b><span>likes on that same video</span></div>
+      <div class="proof-item"><b>3 yrs</b><span>in-house brand marketing experience</span></div>
+      <div class="proof-item"><b>15</b><span>pieces of content delivered every month</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="band" id="services" aria-labelledby="services-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Services</span>
+      <h2 id="services-h">Everything your social media needs, in one monthly service</h2>
+      <p>From the first idea to the final post, I take care of the whole process across TikTok, Instagram and Facebook.</p>
+    </div>
+    <div class="services">
+      <article class="service">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M8 2v4M16 2v4M3 10h18"/><path d="M8 15l2.5 2L16 13"/></svg></div>
+        <h3>Social media management</h3>
+        <p>I schedule and post your content on every platform, keep your feed consistent, and make sure every post goes out on time.</p>
+        <div class="tags"><span>TikTok</span><span>Instagram</span><span>Facebook</span></div>
+      </article>
+      <article class="service">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><path d="M15 15l5 2.5-5 2.5z"/></svg></div>
+        <h3>Monthly content</h3>
+        <p>15 pieces of content every month, mixed to suit your brand and each platform. Up to 5 or 10 can be videos, depending on your package.</p>
+        <div class="tags"><span>Static image</span><span>Carousel</span><span>Video</span></div>
+      </article>
+      <article class="service">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.8 1-2.5A6 6 0 0 0 12 3z"/></svg></div>
+        <h3>Content planning &amp; creative ideas</h3>
+        <p>A monthly content plan with fresh ideas, trends and hooks that fit your brand. You review and approve it before anything is made.</p>
+        <div class="tags"><span>Content calendar</span><span>Trend ideas</span><span>Captions</span></div>
+      </article>
+      <article class="service">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4L8.1 15.9M14.5 14.5L20 20M8.1 8.1L12 12"/></svg></div>
+        <h3>Content editing</h3>
+        <p>You send the raw video. I edit it into a ready-to-post piece using my creative direction, with AI tools to keep it fast and polished.</p>
+        <div class="tags"><span>Your raw footage</span><span>My creative direction</span><span>1 redo included</span></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- RESULTS -->
+<section class="band tint" id="results" aria-labelledby="results-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Results</span>
+      <h2 id="results-h">Content I planned, and how it performed</h2>
+      <p>Three TikTok videos I planned for a local traditional supplement brand. I believe every brand has its own way to get attention. Switch to Analytics to see the real numbers from TikTok.</p>
+    </div>
+    <div class="results">
+      <article class="result swap">
+        <div class="seg" role="group" aria-label="Show video or analytics for the April Fool video">
+          <button type="button" id="r1-video" aria-pressed="true" data-src="img/tt-prank-video.webp" data-alt="TikTok video: POV when my team thought it was a normal presentation">Video</button>
+          <button type="button" id="r1-stats" aria-pressed="false" data-src="img/tt-prank-stats.png" data-alt="TikTok analytics: 4.5M views, 39.69% watched full video, 2.5K new followers">Analytics</button>
+        </div>
+        <div class="shot"><img src="img/tt-prank-video.webp" alt="TikTok video: POV when my team thought it was a normal presentation"></div>
+        <div><h3>April Fool office prank</h3><span class="meta">Entertainment · Apr 2026</span></div>
+        <div class="stats">
+          <div class="stat"><b>4.5M</b><span>views</span></div>
+          <div class="stat"><b>335K</b><span>likes</span></div>
+          <div class="stat"><b>2.5K</b><span>new followers</span></div>
+        </div>
+      </article>
+      <article class="result swap">
+        <div class="seg" role="group" aria-label="Show video or analytics for the Merdeka video">
+          <button type="button" id="r2-video" aria-pressed="true" data-src="img/tt-merdeka-video.webp" data-alt="TikTok video: POV when they asked Gen Z to present the Merdeka campaign proposal">Video</button>
+          <button type="button" id="r2-stats" aria-pressed="false" data-src="img/tt-merdeka-stats.png" data-alt="TikTok analytics: 204.3K views, 16.38% watched full video, 105 new followers">Analytics</button>
+        </div>
+        <div class="shot"><img src="img/tt-merdeka-video.webp" alt="TikTok video: POV when they asked Gen Z to present the Merdeka campaign proposal"></div>
+        <div><h3>Merdeka campaign</h3><span class="meta">Seasonal campaign · Aug 2026</span></div>
+        <div class="stats">
+          <div class="stat"><b>204.3K</b><span>views</span></div>
+          <div class="stat"><b>16K</b><span>likes</span></div>
+          <div class="stat"><b>1,634</b><span>shares</span></div>
+        </div>
+      </article>
+      <article class="result swap">
+        <div class="seg" role="group" aria-label="Show video or analytics for the Jeli Gamat video">
+          <button type="button" id="r3-video" aria-pressed="true" data-src="img/tt-jeli-video.webp" data-alt="TikTok video: Jeli Gamat, ori macam ni ke?">Video</button>
+          <button type="button" id="r3-stats" aria-pressed="false" data-src="img/tt-jeli-stats.png" data-alt="TikTok analytics: 13.9K views, 21.0s average watch time, 20 new followers">Analytics</button>
+        </div>
+        <div class="shot"><img src="img/tt-jeli-video.webp" alt="TikTok video: Jeli Gamat, ori macam ni ke?"></div>
+        <div><h3>Product education</h3><span class="meta">Explainer · May 2026</span></div>
+        <div class="stats">
+          <div class="stat"><b>13.9K</b><span>views</span></div>
+          <div class="stat"><b>147</b><span>likes</span></div>
+          <div class="stat"><b>21.0s</b><span>avg watch</span></div>
+        </div>
+      </article>
+    </div>
+    <p class="note">Figures from TikTok analytics, updated 26 Nov 2026.</p>
+  </div>
+</section>
+
+<!-- AI TOOLS -->
+<section class="band" id="tools" aria-labelledby="tools-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">My AI tool</span>
+      <h2 id="tools-h">See your content plan anytime, with your own login</h2>
+      <p>I built my own content planning and reporting tool with AI. It's how I track every client's work, and you can log in to see your brand's progress.</p>
+    </div>
+    <div class="planner">
+      <div class="planner-visual">
+        <div class="browser">
+          <div class="browser-bar"><i></i><i></i><i></i><span>Content Planner &amp; Reporting</span></div>
+          <div class="screen"><img src="img/planner-dashboard-blur.png" alt="Content Planner dashboard showing content this month, scheduled posts, published posts, ideas, engagement and the production pipeline"></div>
+        </div>
+        <div class="phone-shot"><img src="img/planner-mobile-blur.png" alt="The same Content Planner dashboard on a phone"></div>
+      </div>
+      <div class="planner-text">
+        <div><span class="sub">BUILT BY ME WITH AI</span><h3>Content Planner &amp; Reporting</h3></div>
+        <p>Every post for your brand is planned, tracked and scheduled here, from the first idea to the day it goes live. It works on laptop and phone.</p>
+        <div class="access">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/><circle cx="12" cy="15.5" r="1.5"/></svg></div>
+          <div><b>Your own login, included</b><p>I give you login details so you can see your brand's planning and progress anytime. No setup needed on your side.</p></div>
+        </div>
+        <ul class="checks">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><div>Content calendar for your TikTok, Instagram and Facebook</div></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><div>See where each post is, from idea and editing to posted</div></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><div>Auto-post, so your content goes live on time</div></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><div>Post performance and monthly report in one place</div></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="band tint" aria-labelledby="process-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">How it works</span>
+      <h2 id="process-h">From first chat to first post</h2>
+    </div>
+    <ol class="steps">
+      <li class="step"><h4>Discovery chat</h4><p>We talk about your brand, audience, products and goals.</p></li>
+      <li class="step"><h4>Monthly plan</h4><p>I plan the month with ideas and captions for your approval. You can see it anytime with your own login.</p></li>
+      <li class="step"><h4>You send raw video</h4><p>Film the footage on your side using the plan as a guide.</p></li>
+      <li class="step"><h4>I create &amp; edit</h4><p>I design the posts and edit the videos. One redo per edit is included.</p></li>
+      <li class="step"><h4>Posted for you</h4><p>Content goes live on TikTok, Instagram and Facebook on schedule.</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- PACKAGE -->
+<section class="band" id="package" aria-labelledby="package-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">The package</span>
+      <h2 id="package-h">Two simple monthly packages</h2>
+      <p>Both include 15 content a month on TikTok, Instagram and Facebook. Choose how many of them are videos.</p>
+    </div>
+    <div class="launch"><span class="pill">Launch price</span><span><b>Only for my first 3 clients.</b> Prices go back to normal after that.</span></div>
+    <div class="package">
+
+      <article class="pkg-card">
+        <div class="pkg-top">
+          <div>
+            <h3>Starter</h3>
+            <p>For brands starting out on social media</p>
+          </div>
+          <span class="pill">Monthly</span>
+        </div>
+        <div class="price">
+          <div class="price-row"><b>RM300 <small>/ month</small></b><s>RM650</s></div>
+          <span class="save">You save RM350 (54% off)</span>
+        </div>
+        <div class="mix">
+          <div><b>15</b><span>content per month</span></div>
+          <div><b>Up to 5</b><span>videos (across all accounts), the rest static or carousel</span></div>
+        </div>
+        <ul class="checks">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><div>Posting on TikTok, Instagram and Facebook</div></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><div>Monthly content plan and creative ideas</div></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><div>Your own login to see your plan and progress</div></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><div>Video editing from your raw footage</div></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><div>1 redo included on each edit</div></li>
+        </ul>
+        <p class="compare">Need 1 or 2 more videos? Add them for <b>RM60 each</b>.</p>
+        <a class="btn ghost" href="#contact">Choose Starter</a>
+      </article>
+
+      <article class="pkg-card featured">
+        <span class="popular">Best value</span>
+        <div class="pkg-top">
+          <div>
+            <h3>Growth</h3>
+            <p>For brands that want more video content</p>
+          </div>
+          <span class="pill">Monthly</span>
+        </div>
+        <div class="price">
+          <div class="price-row"><b>RM500 <small>/ month</small></b><s>RM950</s></div>
+          <span class="save">You save RM450 (47% off)</span>
+        </div>
+        <div class="mix">
+          <div><b>15</b><span>content per month</span></div>
+          <div><b>Up to 10</b><span>videos (across all accounts), the rest static or carousel</span></div>
+        </div>
+        <ul class="checks">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><div>Posting on TikTok, Instagram and Facebook</div></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><div>Monthly content plan and creative ideas</div></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><div>Your own login to see your plan and progress</div></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><div>Video editing from your raw footage</div></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><div>1 redo included on each edit</div></li>
+        </ul>
+        <p class="compare">Starter plus 5 extra videos would cost <b>RM600</b>. Growth gives you the same for RM500, so you <b>save another RM100</b>.</p>
+        <a class="btn primary" href="#contact">Choose Growth</a>
+      </article>
+
+    </div>
+    <aside class="terms" aria-labelledby="terms-h">
+      <h3 id="terms-h">Good to know</h3>
+      <div class="terms-grid">
+        <div class="term"><b>How content is counted</b><span>1 content is 1 unique post. A video posted on TikTok, Reels and Facebook still counts as 1.</span></div>
+        <div class="term"><b>You provide the raw video</b><span>Film the footage on your side and send it to me. I take it from there.</span></div>
+        <div class="term"><b>Edits follow my creative direction</b><span>I decide the cut, pacing, text and music, based on what works on each platform.</span></div>
+        <div class="term"><b>One redo per edit</b><span>If something isn't right, I'll revise the edit once based on your feedback.</span></div>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<!-- WHY ME -->
+<section class="band tint" aria-labelledby="why-h">
+  <div class="wrap why">
+    <div class="bio">
+      <span class="eyebrow">About me</span>
+      <h2 id="why-h">Hi, I'm Nur Haliza</h2>
+      <p>I'm a Marketing Executive with almost 3 years of in-house brand marketing experience. Every day I plan TikTok content, lead creative with designers, and work with creators and KOLs. Now I bring the same approach to your brand.</p>
+      <div class="creds">
+        <div><b>Education</b><span>Bachelor of Communication (Hons), UUM</span></div>
+        <div><b>Current role</b><span>Marketing Executive</span></div>
+        <div><b>Focus</b><span>TikTok, Instagram, Facebook</span></div>
+      </div>
+    </div>
+    <div class="reasons">
+      <div class="reason"><h4>I know what works on TikTok</h4><p>I plan content that gets watched, shared and followed, with results in the millions of views.</p></div>
+      <div class="reason"><h4>Brand experience, not guesswork</h4><p>I've run social media for a real brand, from campaign ideas to creator partnerships.</p></div>
+      <div class="reason"><h4>Organised with my own tools</h4><p>I built my own AI-powered planning and reporting app, so your content stays on schedule.</p></div>
+      <div class="reason"><h4>Fast, polished editing</h4><p>I use AI editing tools to turn your raw footage into ready-to-post content quickly.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="band deep contact" id="contact" aria-labelledby="contact-h">
+  <div class="wrap">
+    <div>
+      <h2 id="contact-h">Ready to grow your brand on social media?</h2>
+      <p>Send me a message with your brand name and which platforms you use. I'll reply with a quote and a few first content ideas.</p>
+    </div>
+    <div class="contact-card">
+      <div class="contact-row"><span>WhatsApp</span><b>011-2434 1773</b></div>
+      <div class="contact-row"><span>Email</span><b>halizadaily@gmail.com</b></div>
+      <a class="btn primary" href="https://wa.me/601124341773" target="_blank" rel="noopener">Chat on WhatsApp</a>
+    </div>
+  </div>
+</section>
+
+<footer class="band foot">
+  <div class="wrap">
+    <span>Haliza · Social Media Management</span>
+    <span>TikTok · Instagram · Facebook</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  document.querySelectorAll('.swap').forEach(function(card){
+    var img = card.querySelector('.shot img');
+    var btns = card.querySelectorAll('.seg button');
+    btns.forEach(function(b){
+      b.addEventListener('click', function(){
+        btns.forEach(function(o){ o.setAttribute('aria-pressed', o === b ? 'true' : 'false'); });
+        img.src = b.dataset.src; img.alt = b.dataset.alt;
+      });
+    });
+  });
+})();
+</script>
+</body>
+</html>
