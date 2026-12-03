@@ -59,7 +59,11 @@ a{color:inherit}
 /* ---------- NAV ---------- */
 .nav .wrap{padding-block:1.2rem; display:flex; align-items:center; justify-content:space-between; gap:1rem; flex-wrap:wrap}
 .brand{display:flex; flex-direction:column; line-height:1.2}
-.brand b{font-weight:700; font-size:1.1rem; letter-spacing:-.01em}
+.brand b{font-weight:700; font-size:1.6rem; letter-spacing:-.01em; display:inline-flex; line-height:1.1}
+.brand b i{font-style:normal; display:inline-block; animation:brand-sway 4s ease-in-out infinite; animation-delay:calc(var(--i) * -0.25s)}
+@keyframes brand-sway{0%,100%{transform:translateX(-1.5px)} 50%{transform:translateX(1.5px)}}
+@media (prefers-reduced-motion:reduce){ .brand b i{animation:none} }
+.brand .nick{font-style:normal; font-size:.85rem; font-weight:500; color:var(--accent); margin:.15rem 0 .1rem}
 .brand span{font-size:.72rem; color:var(--muted); letter-spacing:.08em; text-transform:uppercase}
 .nav-links{display:flex; gap:1.6rem; align-items:center; font-size:.88rem; font-weight:500}
 .nav-links a{text-decoration:none; color:var(--muted)}
@@ -248,7 +252,7 @@ a{color:inherit}
 <!-- NAV -->
 <div class="band nav">
   <div class="wrap">
-    <div class="brand"><b>Nur Haliza</b><span>Social Media Management</span></div>
+    <div class="brand"><b role="img" aria-label="Nur Haliza"><i style="--i:0">N</i><i style="--i:1">u</i><i style="--i:2">r</i><i style="--i:3">&nbsp;</i><i style="--i:4">H</i><i style="--i:5">a</i><i style="--i:6">l</i><i style="--i:7">i</i><i style="--i:8">z</i><i style="--i:9">a</i></b><em class="nick">But you can call me Liz!</em><span>Social Media Management</span></div>
     <nav class="nav-links" aria-label="Page sections">
       <a href="#services">Services</a>
       <a href="#results">Results</a>
