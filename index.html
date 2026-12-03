@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Haliza Social Media Services</title>
+<title>Nur Haliza Social Media Services</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -157,28 +157,16 @@ a{color:inherit}
 .step h4{font-size:1rem; font-weight:600}
 .step p{font-size:.86rem; color:var(--muted)}
 
-/* ---------- AI TOOLS ---------- */
-.planner{display:grid; grid-template-columns:minmax(0,1.45fr) minmax(0,1fr); gap:3rem; align-items:center}
-.planner-visual{position:relative; padding-bottom:2.5rem; padding-right:1.5rem; min-width:0}
-.browser{background:var(--bg); border-radius:14px; overflow:hidden; box-shadow:0 30px 60px -28px var(--shadow), 0 0 0 1px var(--line)}
-.browser-bar{display:flex; align-items:center; gap:6px; padding:.55rem .8rem; background:var(--bg); border-bottom:1px solid var(--line)}
-.browser-bar i{width:9px; height:9px; border-radius:50%; background:var(--line); display:block}
-.browser-bar span{margin-left:.6rem; font-size:.68rem; color:var(--muted); background:var(--tint); border-radius:999px; padding:.1rem .8rem}
-.browser .screen{aspect-ratio:1912/1010; max-width:100%}
-.browser .screen img{width:100%; height:100%; object-fit:cover; object-position:top left; display:block}
-.phone-shot{position:absolute; right:0; bottom:0; width:25%; aspect-ratio:589/1280; border-radius:12px; overflow:hidden; box-shadow:0 20px 40px -14px var(--shadow), 0 0 0 1px var(--line)}
-.phone-shot img{width:100%; height:100%; object-fit:cover; object-position:top; display:block}
+/* ---------- CONTENT CALENDAR ---------- */
+.planner{display:grid; grid-template-columns:minmax(0,1.6fr) minmax(0,1fr); gap:3rem; align-items:center}
+.cal-shot{margin:0; min-width:0; display:flex; flex-direction:column; gap:.7rem}
+.cal-shot img{width:100%; height:auto; display:block; border-radius:14px; box-shadow:0 30px 60px -28px var(--shadow), 0 0 0 1px var(--line)}
+.cal-shot figcaption{font-size:.8rem; color:var(--muted); font-style:italic}
 .planner-text{display:flex; flex-direction:column; gap:1.1rem; min-width:0}
 .planner-text h3{font-size:1.4rem; font-weight:600}
 .planner-text .sub{font-size:.8rem; color:var(--accent); font-weight:600; letter-spacing:.04em}
-.planner-text > p{color:var(--muted); font-size:.95rem}
-.access{background:var(--bg); border:1.5px solid var(--accent); border-radius:16px; padding:1.1rem 1.2rem; display:grid; grid-template-columns:40px minmax(0,1fr); gap:.9rem; align-items:start}
-.access .ico{width:40px; height:40px; border-radius:10px; background:var(--accent-soft); color:var(--accent); display:grid; place-items:center}
-.access .ico svg{width:22px; height:22px}
-.access b{display:block; font-weight:600; font-size:.95rem}
-.access p{font-size:.86rem; color:var(--muted); margin-top:.15rem}
-.planner-text .checks li{font-size:.9rem}
-@media (max-width:900px){ .planner{grid-template-columns:1fr; gap:2.4rem} }
+.planner-text .checks li{font-size:.95rem}
+@media (max-width:900px){ .planner{grid-template-columns:1fr; gap:2rem} }
 
 /* ---------- RESULTS ---------- */
 .results{display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:1.6rem}
@@ -251,11 +239,11 @@ a{color:inherit}
 <!-- NAV -->
 <div class="band nav">
   <div class="wrap">
-    <div class="brand"><b>Haliza</b><span>Social Media Management</span></div>
+    <div class="brand"><b>Nur Haliza</b><span>Social Media Management</span></div>
     <nav class="nav-links" aria-label="Page sections">
       <a href="#services">Services</a>
       <a href="#results">Results</a>
-      <a href="#tools">AI tool</a>
+      <a href="#calendar">Calendar</a>
       <a href="#package">Packages</a>
       <a class="btn primary" href="#contact">Get a quote</a>
     </nav>
@@ -384,34 +372,26 @@ a{color:inherit}
   </div>
 </section>
 
-<!-- AI TOOLS -->
-<section class="band" id="tools" aria-labelledby="tools-h">
+<!-- CALENDAR -->
+<section class="band" id="calendar" aria-labelledby="cal-h">
   <div class="wrap">
     <div class="sec-head">
-      <span class="eyebrow">My AI tool</span>
-      <h2 id="tools-h">See your content plan anytime, with your own login</h2>
-      <p>I built my own content planning and reporting tool with AI. It's how I track every client's work, and you can log in to see your brand's progress.</p>
+      <span class="eyebrow">Content calendar</span>
+      <h2 id="cal-h">Approve every post before it goes live</h2>
+      <p>Each month I share your content calendar with you in Notion. You can see what's coming, when it goes out and where each post is, then approve it before anything is posted.</p>
     </div>
     <div class="planner">
-      <div class="planner-visual">
-        <div class="browser">
-          <div class="browser-bar"><i></i><i></i><i></i><span>Content Planner &amp; Reporting</span></div>
-          <div class="screen"><img src="img/planner-dashboard-blur.png" alt="Content Planner dashboard showing content this month, scheduled posts, published posts, ideas, engagement and the production pipeline"></div>
-        </div>
-        <div class="phone-shot"><img src="img/planner-mobile-blur.png" alt="The same Content Planner dashboard on a phone"></div>
-      </div>
+      <figure class="cal-shot">
+        <img src="img/calendar-blur.png" alt="Example monthly content calendar with posts by date, time, platform and status">
+        <figcaption>Example of a monthly content calendar. Brand name blurred.</figcaption>
+      </figure>
       <div class="planner-text">
-        <div><span class="sub">BUILT BY ME WITH AI</span><h3>Content Planner &amp; Reporting</h3></div>
-        <p>Every post for your brand is planned, tracked and scheduled here, from the first idea to the day it goes live. It works on laptop and phone.</p>
-        <div class="access">
-          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/><circle cx="12" cy="15.5" r="1.5"/></svg></div>
-          <div><b>Your own login, included</b><p>I give you login details so you can see your brand's planning and progress anytime. No setup needed on your side.</p></div>
-        </div>
+        <div><span class="sub">SHARED WITH YOU IN NOTION</span><h3>Your monthly content calendar</h3></div>
         <ul class="checks">
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><div>Content calendar for your TikTok, Instagram and Facebook</div></li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><div>See where each post is, from idea and editing to posted</div></li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><div>Auto-post, so your content goes live on time</div></li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><div>Post performance and monthly report in one place</div></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><div>Every post planned by date, time and platform</div></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><div>See the status of each post, from editing to posted</div></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><div>Leave comments and approve before anything goes out</div></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><div>Easy to check from your laptop or phone</div></li>
         </ul>
       </div>
     </div>
@@ -427,7 +407,7 @@ a{color:inherit}
     </div>
     <ol class="steps">
       <li class="step"><h4>Discovery chat</h4><p>We talk about your brand, audience, products and goals.</p></li>
-      <li class="step"><h4>Monthly plan</h4><p>I plan the month with ideas and captions for your approval. You can see it anytime with your own login.</p></li>
+      <li class="step"><h4>Monthly plan</h4><p>I plan the month with ideas and captions for your approval. You review it in a shared Notion calendar.</p></li>
       <li class="step"><h4>You send raw video</h4><p>Film the footage on your side using the plan as a guide.</p></li>
       <li class="step"><h4>I create &amp; edit</h4><p>I design the posts and edit the videos. One redo per edit is included.</p></li>
       <li class="step"><h4>Posted for you</h4><p>Content goes live on TikTok, Instagram and Facebook on schedule.</p></li>
@@ -465,7 +445,7 @@ a{color:inherit}
         <ul class="checks">
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><div>Posting on TikTok, Instagram and Facebook</div></li>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><div>Monthly content plan and creative ideas</div></li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><div>Your own login to see your plan and progress</div></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><div>Shared content calendar for your approval</div></li>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><div>Video editing from your raw footage</div></li>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><div>1 redo included on each edit</div></li>
         </ul>
@@ -493,7 +473,7 @@ a{color:inherit}
         <ul class="checks">
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><div>Posting on TikTok, Instagram and Facebook</div></li>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><div>Monthly content plan and creative ideas</div></li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><div>Your own login to see your plan and progress</div></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><div>Shared content calendar for your approval</div></li>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><div>Video editing from your raw footage</div></li>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><div>1 redo included on each edit</div></li>
         </ul>
@@ -530,7 +510,7 @@ a{color:inherit}
     <div class="reasons">
       <div class="reason"><h4>I know what works on TikTok</h4><p>I plan content that gets watched, shared and followed, with results in the millions of views.</p></div>
       <div class="reason"><h4>Brand experience, not guesswork</h4><p>I've run social media for a real brand, from campaign ideas to creator partnerships.</p></div>
-      <div class="reason"><h4>Organised with my own tools</h4><p>I built my own AI-powered planning and reporting app, so your content stays on schedule.</p></div>
+      <div class="reason"><h4>Organised and on schedule</h4><p>Every post is planned in a shared Notion calendar, so you always know what's coming and nothing goes out without your approval.</p></div>
       <div class="reason"><h4>Fast, polished editing</h4><p>I use AI editing tools to turn your raw footage into ready-to-post content quickly.</p></div>
     </div>
   </div>
@@ -553,7 +533,7 @@ a{color:inherit}
 
 <footer class="band foot">
   <div class="wrap">
-    <span>Haliza · Social Media Management</span>
+    <span>Nur Haliza · Social Media Management</span>
     <span>TikTok · Instagram · Facebook</span>
   </div>
 </footer>
