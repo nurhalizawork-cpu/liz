@@ -202,9 +202,16 @@ a{color:inherit}
 .contact h2{font-size:clamp(1.8rem, 4vw, 2.6rem); font-weight:600; letter-spacing:-.02em}
 .contact p{color:var(--on-deep-muted); margin-top:.8rem; max-width:46ch}
 .contact-card{background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.14); border-radius:18px; padding:1.6rem; display:flex; flex-direction:column; gap:1rem}
-.contact-row{display:flex; flex-direction:column; gap:.1rem}
+.contact-row{color:inherit; text-decoration:none; display:flex; flex-direction:column; gap:.1rem}
 .contact-row span{font-size:.72rem; letter-spacing:.1em; text-transform:uppercase; color:var(--on-deep-muted)}
-.contact-row b{font-weight:500; font-size:1.1rem; user-select:all; word-break:break-word}
+.contact-row b{font-weight:500; font-size:1.1rem; word-break:break-word}
+.contact-row a{color:inherit; text-decoration:none}
+.contact-row a:hover b{text-decoration:underline; text-underline-offset:3px}
+.wa-float{position:fixed; right:18px; bottom:18px; z-index:50; width:56px; height:56px; border-radius:50%; background:#25d366; color:#fff; display:grid; place-items:center; box-shadow:0 10px 24px -8px rgba(0,0,0,.35); transition:transform .15s ease}
+.wa-float:hover{transform:scale(1.06)}
+.wa-float svg{width:30px; height:30px}
+@media print{ .wa-float{display:none} }
+
 .contact-card .btn{align-self:flex-start; margin-top:.3rem}
 .contact-card .btn:hover{background:var(--on-deep); color:var(--deep)}
 .foot .wrap{padding-block:1.6rem; display:flex; justify-content:space-between; gap:1rem; flex-wrap:wrap; font-size:.8rem; color:var(--muted)}
@@ -245,7 +252,7 @@ a{color:inherit}
       <a href="#results">Results</a>
       <a href="#calendar">Calendar</a>
       <a href="#package">Packages</a>
-      <a class="btn primary" href="#contact">Get a quote</a>
+      <a class="btn primary" href="https://wa.me/601124341773?text=Hi%20Nur%20Haliza%2C%20I%27d%20like%20a%20quote%20for%20social%20media%20management." target="_blank" rel="noopener">Get a quote</a>
     </nav>
   </div>
 </div>
@@ -258,7 +265,7 @@ a{color:inherit}
       <h1>Social media that <em>grows your brand</em>, handled for you.</h1>
       <p class="lede">I plan, create, edit and post your content every month, so you can focus on running your business. 15 pieces of content a month, built around ideas that people actually stop and watch.</p>
       <div class="cta-row">
-        <a class="btn primary" href="#contact">Get a quote</a>
+        <a class="btn primary" href="https://wa.me/601124341773?text=Hi%20Nur%20Haliza%2C%20I%27d%20like%20a%20quote%20for%20social%20media%20management." target="_blank" rel="noopener">Get a quote</a>
         <a class="btn ghost" href="#results">See my results</a>
       </div>
     </div>
@@ -450,7 +457,7 @@ a{color:inherit}
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><div>1 redo included on each edit</div></li>
         </ul>
         <p class="compare">Need 1 or 2 more videos? Add them for <b>RM60 each</b>.</p>
-        <a class="btn ghost" href="#contact">Choose Starter</a>
+        <a class="btn ghost" href="https://wa.me/601124341773?text=Hi%20Nur%20Haliza%2C%20I%27m%20interested%20in%20the%20Starter%20package%20%28RM300/month%29." target="_blank" rel="noopener">Choose Starter</a>
       </article>
 
       <article class="pkg-card featured">
@@ -478,7 +485,7 @@ a{color:inherit}
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><div>1 redo included on each edit</div></li>
         </ul>
         <p class="compare">Starter plus 5 extra videos would cost <b>RM600</b>. Growth gives you the same for RM500, so you <b>save another RM100</b>.</p>
-        <a class="btn primary" href="#contact">Choose Growth</a>
+        <a class="btn primary" href="https://wa.me/601124341773?text=Hi%20Nur%20Haliza%2C%20I%27m%20interested%20in%20the%20Growth%20package%20%28RM500/month%29." target="_blank" rel="noopener">Choose Growth</a>
       </article>
 
     </div>
@@ -524,8 +531,8 @@ a{color:inherit}
       <p>Send me a message with your brand name and which platforms you use. I'll reply with a quote and a few first content ideas.</p>
     </div>
     <div class="contact-card">
-      <div class="contact-row"><span>WhatsApp</span><b>011-2434 1773</b></div>
-      <div class="contact-row"><span>Email</span><b>halizadaily@gmail.com</b></div>
+      <a class="contact-row" href="https://wa.me/601124341773" target="_blank" rel="noopener"><span>WhatsApp</span><b>011-2434 1773</b></a>
+      <a class="contact-row" href="mailto:halizadaily@gmail.com"><span>Email</span><b>halizadaily@gmail.com</b></a>
       <a class="btn primary" href="https://wa.me/601124341773" target="_blank" rel="noopener">Chat on WhatsApp</a>
     </div>
   </div>
@@ -538,6 +545,7 @@ a{color:inherit}
   </div>
 </footer>
 
+<a class="wa-float" href="https://wa.me/601124341773?text=Hi%20Nur%20Haliza%2C%20I%27d%20like%20a%20quote%20for%20social%20media%20management." target="_blank" rel="noopener" aria-label="Chat with me on WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 2s.8 2.3.9 2.5c.1.2 1.6 2.5 4 3.5 1.5.6 2 .7 2.8.6.4-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.4-.3z"/></svg></a>
 <script>
 (function(){
   document.querySelectorAll('.swap').forEach(function(card){
