@@ -144,6 +144,10 @@ a{color:inherit}
 .checks svg{width:20px; height:20px; margin-top:.2rem; color:var(--accent)}
 .checks small{display:block; color:var(--muted); font-size:.82rem}
 .pkg-card .btn{align-self:flex-start}
+.service.wide{grid-column:1/-1}
+.pkg-card.addon{grid-column:1/-1; display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:1.4rem 2.6rem; align-items:center}
+.addon-main{display:flex; flex-direction:column; gap:1.2rem}
+@media (max-width:820px){ .pkg-card.addon{grid-template-columns:1fr} }
 
 .terms{background:var(--bg); border:1px solid var(--line); border-radius:22px; padding:2rem 2.2rem; display:flex; flex-direction:column; gap:1.2rem; min-width:0; margin-top:1.6rem}
 .terms h3{font-size:1.1rem; font-weight:600}
@@ -340,6 +344,12 @@ a{color:inherit}
         <p>You send the raw video. I edit it into a ready-to-post piece using my creative direction, with AI tools to keep it fast and polished.</p>
         <div class="tags"><span>Your raw footage</span><span>My creative direction</span><span>1 redo included</span></div>
       </article>
+      <article class="service wide">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg></div>
+        <h3>TikTok affiliate content</h3>
+        <p>I work with a local brand and engage with TikTok creators and affiliates every day. I know the restricted keywords, so your video won't get restricted, and I edit every video to follow TikTok Shop's yellow basket guidelines.</p>
+        <div class="tags"><span>Yellow basket ready</span><span>No restricted keywords</span><span>RM10 / video</span></div>
+      </article>
     </div>
   </div>
 </section>
@@ -469,8 +479,8 @@ a{color:inherit}
   <div class="wrap">
     <div class="sec-head">
       <span class="eyebrow">The package</span>
-      <h2 id="package-h">Two simple monthly packages</h2>
-      <p>Trial gives you 10 content a month and Plus gives you 15, across TikTok, Instagram and Facebook.</p>
+      <h2 id="package-h">Simple packages, clear prices</h2>
+      <p>Trial gives you 10 content a month and Plus gives you 15, across TikTok, Instagram and Facebook. Selling on TikTok Shop? Get Affiliate Content from RM10 a video.</p>
     </div>
     <div class="launch"><span class="pill">Launch price</span><span><b>Only for my first 3 clients.</b> Prices go back to normal after that.</span></div>
     <div class="package">
@@ -528,6 +538,30 @@ a{color:inherit}
         </ul>
         <p class="compare">Double the videos of Trial. <b>Extra video RM60</b></p>
         <a class="btn primary" href="https://wa.me/601124341773?text=Hi%20Liz%2C%20I%27m%20interested%20in%20the%20Plus%20package%20%28RM650/month%29." target="_blank" rel="noopener">Choose Plus</a>
+      </article>
+
+      <article class="pkg-card addon">
+        <div class="addon-main">
+          <div class="pkg-top">
+            <div>
+              <h3>Affiliate Content</h3>
+              <p>For TikTok Shop sellers and affiliates using the yellow basket</p>
+            </div>
+            <span class="pill">Per video</span>
+          </div>
+          <div class="price">
+            <div class="price-row"><b>RM10 <small>/ video</small></b></div>
+            <span class="save">Minimum 3 videos</span>
+          </div>
+          <a class="btn ghost" href="https://wa.me/601124341773?text=Hi%20Liz%2C%20I%27m%20interested%20in%20Affiliate%20Content%20%28RM10/video%2C%20minimum%203%20videos%29." target="_blank" rel="noopener">Choose Affiliate Content</a>
+        </div>
+        <ul class="checks">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><div>Edited to follow TikTok Shop's yellow basket guidelines</div></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><div>No restricted keywords, so your video won't get restricted</div></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><div>I work with a local brand and engage with TikTok creators and affiliates</div></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><div>Short-form video editing from your raw footage</div></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><div>1 redo included on each edit</div></li>
+        </ul>
       </article>
 
     </div>
