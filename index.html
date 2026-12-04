@@ -196,6 +196,29 @@ a{color:inherit}
 .tool p{color:var(--muted); font-size:.92rem}
 @media (max-width:820px){ .tools{grid-template-columns:1fr} }
 
+.sub-h{font-size:1.05rem; font-weight:600; margin:2.2rem 0 1rem}
+.vids{display:grid; grid-template-columns:repeat(5, minmax(0,1fr)); gap:1.2rem}
+.vid{display:flex; flex-direction:column; gap:.4rem; min-width:0}
+.vid video{width:100%; max-width:180px; aspect-ratio:9/16; border-radius:12px; background:#000; object-fit:cover; box-shadow:0 14px 28px -18px var(--shadow), 0 0 0 1px var(--line); margin-bottom:.35rem}
+.vid b{font-size:.9rem; font-weight:600}
+.vid span{font-size:.78rem; color:var(--muted); line-height:1.45}
+.designs{display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:1.2rem; max-width:620px}
+.designs figure{margin:0; display:flex; flex-direction:column; gap:.6rem; min-width:0}
+.designs figcaption{display:flex; flex-direction:column; gap:.1rem}
+.designs figcaption b{font-size:.9rem; font-weight:600}
+.designs figcaption span{font-size:.78rem; color:var(--muted)}
+.track{display:flex; overflow-x:auto; scroll-snap-type:x mandatory; border-radius:14px; aspect-ratio:4/5; scrollbar-width:none; box-shadow:0 14px 28px -18px var(--shadow), 0 0 0 1px var(--line)}
+.track::-webkit-scrollbar{display:none}
+.track img{flex:0 0 100%; width:100%; height:100%; object-fit:cover; scroll-snap-align:start; display:block}
+.single img{width:100%; aspect-ratio:4/5; object-fit:cover; border-radius:14px; display:block; box-shadow:0 14px 28px -18px var(--shadow), 0 0 0 1px var(--line)}
+.cnav{display:flex; align-items:center; justify-content:space-between; gap:.5rem}
+.cnav button{width:30px; height:30px; border-radius:50%; border:1px solid var(--line); background:var(--bg); color:var(--ink); font-size:1.2rem; line-height:1; cursor:pointer}
+.cnav button:hover{border-color:var(--ink)}
+.dots{display:flex; gap:6px}
+.dots i{width:7px; height:7px; border-radius:50%; background:var(--line)}
+.dots i.on{background:var(--accent)}
+@media (max-width:900px){ .vids{grid-template-columns:repeat(3, minmax(0,1fr))} }
+@media (max-width:640px){ .vids{grid-template-columns:repeat(2, minmax(0,1fr))} .designs{gap:.6rem} .cnav button{display:none} .cnav{justify-content:center} .dots i{width:5px; height:5px} .designs figcaption b{font-size:.78rem} .designs figcaption span{display:none} }
 .result h3{font-size:1rem; font-weight:600}
 .result .meta{font-size:.78rem; color:var(--muted)}
 .stats{display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:.4rem; margin-top:auto}
@@ -407,8 +430,44 @@ a{color:inherit}
   </div>
 </section>
 
+<!-- MORE WORK -->
+<section class="band" id="work" aria-labelledby="work-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">More of my work</span>
+      <h2 id="work-h">Different content for different goals</h2>
+      <p>A mix of videos and designs I made for a local brand, from TikTok Shop videos to Instagram carousels.</p>
+    </div>
+    <h3 class="sub-h">Videos</h3>
+    <div class="vids">
+        <article class="vid"><video controls playsinline preload="none" poster="img/work-affiliate-poster.jpg" aria-label="Affiliate content video"><source src="img/work-affiliate.mp4" type="video/mp4"></video><b>Affiliate content</b><span>TikTok Shop video from the seller side</span></article>
+        <article class="vid"><video controls playsinline preload="none" poster="img/work-campaign-poster.jpg" aria-label="Campaign awareness video"><source src="img/work-campaign.mp4" type="video/mp4"></video><b>Campaign awareness</b><span>Office POV to introduce a campaign</span></article>
+        <article class="vid"><video controls playsinline preload="none" poster="img/work-enquiry-poster.jpg" aria-label="Customer enquiry video"><source src="img/work-enquiry.mp4" type="video/mp4"></video><b>Customer enquiry</b><span>Answering a real customer question on video</span></article>
+        <article class="vid"><video controls playsinline preload="none" poster="img/work-pharmacist-poster.jpg" aria-label="Pharmacist review video"><source src="img/work-pharmacist.mp4" type="video/mp4"></video><b>Pharmacist review</b><span>An expert voice to build trust</span></article>
+        <article class="vid"><video controls playsinline preload="none" poster="img/work-skit-poster.jpg" aria-label="Skit content video"><source src="img/work-skit.mp4" type="video/mp4"></video><b>Skit content</b><span>A funny office skit with the product in the scene</span></article>
+    </div>
+    <h3 class="sub-h">Carousels &amp; static posts</h3>
+    <div class="designs">
+        <figure class="carousel" aria-roledescription="carousel" aria-label="Product range carousel">
+          <div class="track" tabindex="0"><img src="img/work-c1-1.jpg" alt="Cover slide: Our Product" loading="lazy"><img src="img/work-c1-2.jpg" alt="Gel Gamat benefits" loading="lazy"><img src="img/work-c1-3.jpg" alt="Jeli Gamat benefits" loading="lazy"><img src="img/work-c1-4.jpg" alt="Minyak Urut benefits" loading="lazy"><img src="img/work-c1-5.jpg" alt="Where to buy" loading="lazy"></div>
+          <div class="cnav"><button type="button" class="prev" aria-label="Previous slide">&#8249;</button><span class="dots"></span><button type="button" class="next" aria-label="Next slide">&#8250;</button></div>
+          <figcaption><b>Product range carousel</b><span>5 slides · each product and its benefits</span></figcaption>
+        </figure>
+        <figure class="carousel" aria-roledescription="carousel" aria-label="How-to-use carousel">
+          <div class="track" tabindex="0"><img src="img/work-c2-1.jpg" alt="Cover slide with the product range" loading="lazy"><img src="img/work-c2-2.jpg" alt="How to use Gel Gamat and Minyak Urut" loading="lazy"><img src="img/work-c2-3.jpg" alt="How to take Jeli Gamat" loading="lazy"><img src="img/work-c2-4.jpg" alt="Where to buy" loading="lazy"></div>
+          <div class="cnav"><button type="button" class="prev" aria-label="Previous slide">&#8249;</button><span class="dots"></span><button type="button" class="next" aria-label="Next slide">&#8250;</button></div>
+          <figcaption><b>How-to-use carousel</b><span>4 slides · lifestyle visuals and usage tips</span></figcaption>
+        </figure>
+        <figure class="single">
+          <img src="img/work-static.jpg" alt="Static post about tummy comfort" loading="lazy">
+          <figcaption><b>Static post</b><span>One clear message for a key customer concern</span></figcaption>
+        </figure>
+    </div>
+  </div>
+</section>
+
 <!-- CALENDAR -->
-<section class="band" id="calendar" aria-labelledby="cal-h">
+<section class="band tint" id="calendar" aria-labelledby="cal-h">
   <div class="wrap">
     <div class="sec-head">
       <span class="eyebrow">Content calendar</span>
@@ -433,7 +492,7 @@ a{color:inherit}
 </section>
 
 <!-- TOOLS -->
-<section class="band tint" id="tools" aria-labelledby="tools-h">
+<section class="band" id="tools" aria-labelledby="tools-h">
   <div class="wrap">
     <div class="sec-head">
       <span class="eyebrow">My toolkit</span>
@@ -458,7 +517,7 @@ a{color:inherit}
 </section>
 
 <!-- PROCESS -->
-<section class="band" aria-labelledby="process-h">
+<section class="band tint" aria-labelledby="process-h">
   <div class="wrap">
     <div class="sec-head">
       <span class="eyebrow">How it works</span>
@@ -475,7 +534,7 @@ a{color:inherit}
 </section>
 
 <!-- PACKAGE -->
-<section class="band tint" id="package" aria-labelledby="package-h">
+<section class="band" id="package" aria-labelledby="package-h">
   <div class="wrap">
     <div class="sec-head">
       <span class="eyebrow">The package</span>
@@ -578,12 +637,11 @@ a{color:inherit}
 </section>
 
 <!-- WHY ME -->
-<section class="band" aria-labelledby="why-h">
+<section class="band tint" aria-labelledby="why-h">
   <div class="wrap why">
     <div class="bio">
       <span class="eyebrow">About me</span>
       <h2 id="why-h">Hi, I'm Nur Haliza</h2>
-      <p class="nick">But you can call me <b>Liz</b>!</p>
       <p>I'm a Marketing Executive with almost 3 years of in-house brand marketing experience. Every day I plan TikTok content, lead creative with designers, and work with creators and KOLs. Now I bring the same approach to your brand.</p>
       <div class="creds">
         <div><b>Education</b><span>Bachelor of Communication (Hons), UUM</span></div>
@@ -638,6 +696,23 @@ a{color:inherit}
       });
     });
   });
+})();
+</script>
+<script>
+(function(){
+  document.querySelectorAll('.carousel').forEach(function(c){
+    var t=c.querySelector('.track'), n=t.children.length, d=c.querySelector('.dots');
+    for(var i=0;i<n;i++){ d.appendChild(document.createElement('i')); }
+    function cur(){ return Math.round(t.scrollLeft / t.clientWidth); }
+    function mark(){ var k=cur(); [].forEach.call(d.children,function(e,j){ e.classList.toggle('on', j===k); }); }
+    function go(k){ k=Math.max(0,Math.min(n-1,k)); t.scrollTo({left:k*t.clientWidth, behavior:'smooth'}); }
+    c.querySelector('.prev').addEventListener('click',function(){ go(cur()-1); });
+    c.querySelector('.next').addEventListener('click',function(){ go(cur()+1); });
+    t.addEventListener('scroll',function(){ window.requestAnimationFrame(mark); });
+    mark();
+  });
+  var vs=document.querySelectorAll('video');
+  vs.forEach(function(v){ v.addEventListener('play',function(){ vs.forEach(function(o){ if(o!==v) o.pause(); }); }); });
 })();
 </script>
 </body>
